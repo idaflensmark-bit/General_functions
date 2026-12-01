@@ -1,9 +1,10 @@
 import numpy as np
 from collections.abc import Callable
 
-def Montecarlo(inputs:list f: Callable, n_samples:int):
+def Montecarlo(inputs:list f: Callable, n_samples:int): -> np.ndarray
     rng = np.random.default_rng(42)
-    '''Must give input list with inputs:
+    '''Creates n_samples random values and inserts them into a given function, with a given distribution:
+    Must give input list with inputs:
     normal: ("normal",mean/mu, sigma)
     constant:("constant",constant)
     poission: ("poisson",lamda)
@@ -30,3 +31,7 @@ for i in inputs:
         print("error")
 
     samples.append(values)
+
+    output = f(*samples)
+
+    return np.array(output)
