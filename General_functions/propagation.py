@@ -16,7 +16,7 @@ def Montecarlo(inputs:list, f: Callable, n_samples:int) -> np.ndarray:
         distribution = i[0]
 
         if distribution == "normal":
-            values = rng.normal(input[1],input[2],size = n_samples)
+            values = rng.normal(i[1], i[2], size=n_samples)
 
         elif distribution == "constant":
             values = np.ones(n_samples)*input[1]
