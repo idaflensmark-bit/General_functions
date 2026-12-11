@@ -8,7 +8,8 @@ def Montecarlo(inputs: list, f: Callable, n_samples: int) -> np.ndarray:
     normal: ("normal", mean/mu, sigma)
     constant: ("constant", constant)
     poisson: ("poisson", lambda)
-    empirical: ("empirical", min, max)
+    empirical: ("empirical", data)
+    uniform: ("uniform", min, max)
     '''
 
     rng = np.random.default_rng(42)
@@ -27,7 +28,10 @@ def Montecarlo(inputs: list, f: Callable, n_samples: int) -> np.ndarray:
             values = rng.poisson(i[1], n_samples)
 
         elif distribution == "empirical":
-            values = rng.uniform(i[1], i[2], size=n_samples)
+            values = rng.choice(i[1], size=n_samples)
+
+        elif distribution == "uniform":
+            values = rng.uniform(i[1],i[2], size = n_samples)
 
         else:
             raise ValueError(f"Unknown distribution: {distribution}")
