@@ -2,7 +2,7 @@
 import numpy as np
 from collections.abc import Callable
 
-def Montecarlo(inputs: list, f: Callable, n_samples: int) -> np.ndarray:
+def Montecarlo(inputs: list, f: Callable, n_samples: int, seed = 42:int) -> np.ndarray:
     '''Creates n_samples random values and inserts them into a given function,
     with a given distribution:
     normal: ("normal", mean/mu, sigma)
@@ -12,7 +12,7 @@ def Montecarlo(inputs: list, f: Callable, n_samples: int) -> np.ndarray:
     uniform: ("uniform", min, max)
     '''
 
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(seed)
     samples = []
 
     for i in inputs:
