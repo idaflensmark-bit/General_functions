@@ -2,14 +2,24 @@
 import numpy as np
 from collections.abc import Callable
 
-def Montecarlo(inputs: list, f: Callable, n_samples: int, rng) -> np.ndarray:
-    '''Creates n_samples random values and inserts them into a given function,
-    with a given distribution:
-    normal: ("normal", mean/mu, sigma)
-    constant: ("constant", constant)
-    poisson: ("poisson", lambda)
-    empirical: ("empirical", data)
-    uniform: ("uniform", min, max)
+def Montecarlo(inputs: list, f: Callable, n_samples: int, rng:np.random.Generator) -> np.ndarray:
+    '''
+    Creates n_samples random values and inserts them into a given function,
+    with a given distribution
+
+    Args:
+        inputs: list of the inputs given to use in the function:
+                normal: ("normal", mean/mu, sigma)
+                constant: ("constant", constant)
+                poisson: ("poisson", lambda)
+                empirical: ("empirical", data)
+                uniform: ("uniform", min, max)
+        f: the function wished to compute the inputs
+        n_samples: int of how large a data size
+        rng: random generator of number 
+
+    Returns:
+        returns an array with the output after running all inputs through the given function
     '''
 
     samples = []
