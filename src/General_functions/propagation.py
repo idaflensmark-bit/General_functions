@@ -1,6 +1,14 @@
 
-import numpy as np
 from collections.abc import Callable
+from typing import Any
+import numpy as np 
+
+
+class RandomInput:
+    """Basic class for representing random variables""" 
+    def sample(self, rng: np.random.Generator,n_samples: int) -> Any:
+        ...
+
 
 def Montecarlo(
     inputs: list[RandomInput],
@@ -17,3 +25,4 @@ def Montecarlo(
 
     output = f(*samples)
     return np.array(output)
+

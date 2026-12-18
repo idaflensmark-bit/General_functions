@@ -7,7 +7,7 @@ from typing import Any # import a type hint that allows any kind of variable typ
 
 class RandomInput:
     """Basic class for representing random variables""" 
-    def sample(self, rng: np.random.Generator) -> Any:
+    def sample(self, rng: np.random.Generator, n_samples: int) -> Any:
         ...
 
 class Constant:
@@ -16,9 +16,9 @@ class Constant:
         self.constant = constant
 
 
-    def sample(self, rng: np.random.Generator) -> float:
+    def sample(self, rng: np.random.Generator, n_samples: int) -> float:
         # draw random numbers using the provided mean and std by calling the `sample` method
-        return self.constant
+        return np.ones(n_samples)*self.constant
 
 
 class Empirical:
@@ -26,9 +26,9 @@ class Empirical:
         # store mean and std as attributes
         self.data = data
 
-    def sample(self, rng: np.random.Generator) -> float:
+    def sample(self, rng: np.random.Generator, n_samples: int) -> float:
         # draw random numbers using the provided mean and std by calling the `sample` method
-        return rng.choice(self.data)
+        return rng.choice(self.data, size = n_samples)
 
 
 class Model(RandomInput): # By putting `RandomInput` in () we indicate to python that `Model` must follow its blueprint
@@ -37,5 +37,5 @@ class Model(RandomInput): # By putting `RandomInput` in () we indicate to python
     def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
         self.model = model # store the function as an attribute
 
-    def sample(self, rng: np.random.Generator) -> Any:
-        return self.model(rng) 
+    def sample(self, rng: np.random.Generator, n_samples: int) -> Any:
+        return self.model(rng, size = n_samples) 
