@@ -1,3 +1,5 @@
+import numpy as np
+
 class Normal:
     def __init__(self, mean: float, std: float) -> None:
         # store mean and std as attributes
